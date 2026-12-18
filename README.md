@@ -2,7 +2,7 @@
 
 # RAG Support Agent
 
-**A multi-tenant RAG support agent where PostgreSQL itself guarantees one customer can never retrieve another customer's documents.**
+**A multi-tenant RAG support agent using PostgreSQL row-level security to isolate customer documents.**
 
 [![CI](https://github.com/yuhang-deng-cs/rag-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/yuhang-deng-cs/rag-support-agent/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB)](pyproject.toml)
@@ -18,6 +18,10 @@ English · [简体中文](README.zh-CN.md) · [![Deploy your own demo](https://r
 </div>
 
 ---
+
+## Review the tenant boundary
+
+Follow [authentication](app/api/routes/auth.py) into the [database context](app/db/rls.py). Compare the [tenant isolation tests](tests/test_tenant_isolation.py) with the [PostgreSQL policy tests](tests/test_postgres_rls.py). Check that the latter actually run against PostgreSQL with a restricted application role. A skipped database test provides no evidence about policy enforcement.
 
 ## Why this exists
 
